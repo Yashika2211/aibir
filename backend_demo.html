@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIBIR - Backend Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #48bb78;
+            color: white;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        .demo-section {
+            margin: 30px 0;
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            background: #f7fafc;
+        }
+        
+        .demo-section h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .api-endpoint {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-card h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-card li {
+            padding: 5px 0;
+            color: #4a5568;
+        }
+        
+        .feature-card li:before {
+            content: "✅ ";
+            margin-right: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #48bb78;
+        }
+        
+        .btn-success:hover {
+            background: #38a169;
+        }
+        
+        .next-steps {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .next-steps h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #e17055;
+        }
+        
+        .companies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .company {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AIBIR - AI Backend Demo</h1>
+            <p>Advanced AI-Powered Internship Recommendation System</p>
+            
+            <div class="status" id="backendStatus">
+                <span>🔄 Checking Backend Status...</span>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🚀 Production Backend Features</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🤖 Advanced AI Models</h4>
+                    <ul>
+                        <li>TF-IDF Vectorization</li>
+                        <li>Cosine Similarity Matching</li>
+                        <li>NLTK Natural Language Processing</li>
+                        <li>Multi-format Resume Parsing</li>
+                        <li>OCR for Image Processing</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📊 ATS Scoring System</h4>
+                    <ul>
+                        <li>5-Factor Scoring Algorithm</li>
+                        <li>Formatting Analysis (25%)</li>
+                        <li>Content Quality (30%)</li>
+                        <li>Keyword Optimization (25%)</li>
+                        <li>Experience Matching (20%)</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🏢 Real Job Database</h4>
+                    <ul>
+                        <li>8 Top Indian IT Companies</li>
+                        <li>Authentic Salary Ranges</li>
+                        <li>Real Application URLs</li>
+                        <li>Live Job Requirements</li>
+                        <li>Location-based Filtering</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🔐 Production Security</h4>
+                    <ul>
+                        <li>JWT Authentication</li>
+                        <li>Password Hashing (bcrypt)</li>
+                        <li>SQLite Database</li>
+                        <li>CORS Protection</li>
+                        <li>Input Validation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🏢 Real Indian Companies in Database</h3>
+            <div class="companies">
+                <div class="company">TCS</div>
+                <div class="company">Infosys</div>
+                <div class="company">Wipro</div>
+                <div class="company">Accenture</div>
+                <div class="company">Cognizant</div>
+                <div class="company">Capgemini</div>
+                <div class="company">Mindtree</div>
+                <div class="company">Tech Mahindra</div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🔗 API Endpoints (Ready to Test)</h3>
+            
+            <div class="api-endpoint">
+                GET http://localhost:8000/ - Health Check & Features Overview
+            </div>
+            
+            <div class="api-endpoint">
+                POST http://localhost:8000/auth/register - User Registration
+            </div>
+            
+            <div class="api-endpoint">
+                POST http://localhost:8000/upload-resume - AI Resume Analysis
+            </div>
+            
+            <div class="api-endpoint">
+                GET http://localhost:8000/jobs/real-indian - Browse Real Internships
+            </div>
+            
+            <div class="api-endpoint">
+                POST http://localhost:8000/recommend/{student_id} - AI Recommendations
+            </div>
+            
+            <a href="http://localhost:8000" class="btn" target="_blank">🔍 Test Backend Health</a>
+            <a href="http://localhost:8000/api/docs" class="btn btn-success" target="_blank">📚 Interactive API Docs</a>
+        </div>
+
+        <div class="next-steps">
+            <h3>📋 Next Steps to Complete Setup</h3>
+            
+            <div class="step">
+                <strong>1. Install Node.js</strong><br>
+                Go to <a href="https://nodejs.org/" target="_blank">https://nodejs.org/</a> and download the LTS version
+            </div>
+            
+            <div class="step">
+                <strong>2. Install Frontend Dependencies</strong><br>
+                Run: <code>npm install</code>
+            </div>
+            
+            <div class="step">
+                <strong>3. Start Frontend</strong><br>
+                Run: <code>npm run dev</code>
+            </div>
+            
+            <div class="step">
+                <strong>4. Access Full Application</strong><br>
+                Frontend: <code>http://localhost:5173</code><br>
+                Backend: <code>http://localhost:8000</code>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🎯 Hackathon Ready Features</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>✅ Complete</h4>
+                    <ul>
+                        <li>Production AI Backend</li>
+                        <li>Real Job Database</li>
+                        <li>Advanced Resume Analysis</li>
+                        <li>Smart Recommendations</li>
+                        <li>User Authentication</li>
+                        <li>Modern React Frontend</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🔄 Pending</h4>
+                    <ul>
+                        <li>Node.js Installation</li>
+                        <li>Frontend Startup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check backend status
+        async function checkBackendStatus() {
+            const statusDiv = document.getElementById('backendStatus');
+            
+            try {
+                const response = await fetch('http://localhost:8000/');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    statusDiv.innerHTML = `
+                        <span>✅ Backend Running Successfully!</span>
+                        <span style="margin-left: 20px;">Jobs: ${data.job_count} | Version: ${data.version}</span>
+                    `;
+                    statusDiv.style.background = '#48bb78';
+                } else {
+                    throw new Error('Backend not responding');
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<span>❌ Backend Not Running - Please start the backend first</span>';
+                statusDiv.style.background = '#f56565';
+            }
+        }
+        
+        // Check status on page load
+        checkBackendStatus();
+        
+        // Recheck every 10 seconds
+        setInterval(checkBackendStatus, 10000);
+    </script>
+</body>
+</html>
